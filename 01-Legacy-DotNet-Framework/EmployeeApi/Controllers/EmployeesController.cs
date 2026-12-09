@@ -1,7 +1,6 @@
-using System;
-using System.Linq;
 using System.Net;
 using System.Web.Http;
+using System.Linq;
 using EmployeeApi.Data;
 using EmployeeApi.Models;
 namespace EmployeeApi.Controllers
@@ -27,7 +26,7 @@ namespace EmployeeApi.Controllers
         public IHttpActionResult Create(Employee employee)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
-            employee.CreatedAtUtc = DateTime.UtcNow;
+            employee.CreatedAtUtc = System.DateTime.UtcNow;
             using (var db = new EmployeeContext())
             {
                 db.Employees.Add(employee); db.SaveChanges();
